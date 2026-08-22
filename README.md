@@ -87,30 +87,10 @@ The total value of Sale transactions was: 1,222,651,282
 This figure represents the sum of Sale transactions before subtracting Return transactions.
 The return values were kept separately in the Returns variable for further analysis.
 
-### Customers Without an ABC Card
-There were: 6,836 customers with no recorded Credit_Card_Open_Date.
-These customers therefore had no recorded ABC co-branded card ownership based on the available card opening information.
+The image that you see below is the customer that are segmented based on their active status, card status and membership type
 
-### Active ABC Cards
-The Active_Card variable identified:
-30,500 customers
-with a currently open ABC co-branded credit card.
+<img width="1983" height="793" alt="image" src="https://github.com/user-attachments/assets/9aa18341-285c-4882-90e0-ab84798e672e" />
 
-### Customers Without a Currently Active Card
+The below is the gender and membership type graph that show which gender type is more attracted toward the membership
 
-There were: 14,500 customers without a currently open ABC co-branded card.
-
-### This consists of two groups:
-No recorded card opening date	6,836 ;
-Previously held but closed card	7,664 ;
-Total without active card	14,500
-
-Therefore: 14,500 − 6,836 = 7,664 customers had previously held an ABC co-branded card but subsequently closed it.
-
-### Customer Activity
-Based on the one-year transaction recency criterion:
-
-22,334 customers had not purchased from XYZ Inc. during the preceding year.
-22,666 customers had made a purchase during the preceding year.
-
-This provides an initial split of the customer base based on recent purchase activity.
+<img width="803" height="563" alt="image" src="https://github.com/user-attachments/assets/9f389c4b-7f78-464f-a6e4-7c1d137d13af" />
