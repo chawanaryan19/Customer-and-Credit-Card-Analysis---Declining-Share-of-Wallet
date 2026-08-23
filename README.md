@@ -1,6 +1,8 @@
 # Customer-and-Credit-Card-Analysis---Declining-Share-of-Wallet
 Customer segmentation and predictive modelling to identify and win back declining Share of Wallet on a co-branded credit card.
 
+---
+
 # Description
 A customer analytics project built for the Synchrony Analytics Hackathon 2026, tackling a declining Share of Wallet (SoW) problem for a co-branded credit card.
 
@@ -12,22 +14,24 @@ What's there in my project:
 2) A classification model (Logistic Regression and Decision Tree) to flag customers with low Share of Wallet
 3) A targeted strategy of 11 segment-specific offers, mapped to each customer group based on their behavior
 
+---
+
 # Dataset Description
 The data covers two fiscal years of transactions (Aug 2024 – Jul 2026) for XYZ Inc., linked to whether each purchase was made on the ABC co-branded credit card or another payment method. It comes as four related tables:
 
-### 1. Customer Data (~45,000 customers)
+#### 1. Customer Data (~45,000 customers)
 Demographic and card-level details per customer — age, gender, Prime/Non-Prime membership, when their ABC card was opened and closed (if at all), credit limit, APR, and rolled-up spend figures like total sales, returns, and number of transactions.
 
-### 2. Transaction Data
+#### 2. Transaction Data
 The dataset contains several transactions made by the customers between 2 years(Aug 2024 - Jul 2026). I has the data like how a customer has done his transaction, how much amount he has spent, how much transaction a customer has made for a particular category, transaction type - if a customer has bought it or returned it. It is a important dataset alongside with Customer Data.
 
-### 3. Category Code
+#### 3. Category Code
 A lookup table mapping each Category_Code to a readable category name (Grocery, Electronics, Apparel, Travel, and so on).
 
-### 4. Payment Code
+#### 4. Payment Code
 A lookup table mapping each Payment_Code to a payment method (ABC Bank Credit Card, Other Bank Credit Card, Cash,UPI, XYZ Wallet).
 
-## Structure
+### Structure
 
 The project uses four interconnected datasets containing customer information, transaction-level data, category mappings, and payment-method mappings.
 
@@ -38,18 +42,19 @@ The project uses four interconnected datasets containing customer information, t
 | **Category Code** | 10 categories | `Category_Code`, `Category_Name` |
 | **Payment Code** | 5 methods | `Payment_Code`, `Payment_Method` |
 
+---
 
 # Exploratory Data Analysis & Data Preparation
 
 The initial stage of the analysis focused on understanding the structure and quality of the customer and transaction datasets, validating the data, and creating customer-level features required for further segmentation and Share of Wallet (SoW) analysis.
 
-### 1. Data Quality and Duplicate Checks
+#### 1. Data Quality and Duplicate Checks
 
 The first step was to check for duplicate records in both the customer and transaction datasets. No duplicate rows were identified in either dataset. In addition, Customer_ID was checked for uniqueness in the customer table and Transaction_ID was checked for uniqueness in the transaction table. Both checks confirmed that there were no duplicate customer records or duplicate transaction IDs.
 
 Missing-value analysis was also performed on the customer dataset. A specific check was conducted for customers where Avg_Transaction_Value was missing. These customers had no recorded purchases from XYZ Inc. despite having an active ABC co-branded credit card. This identified 11 customers with an active card but no recorded purchase activity.
 
-### 2. Integration of Supporting Dimension Tables
+#### 2. Integration of Supporting Dimension Tables
 
 The transaction dataset was enriched by merging the Category Code and Payment Code datasets using their respective code fields.
 
@@ -57,7 +62,7 @@ The Category Code table was merged using Category_Code to obtain the correspondi
 
 This integration allowed transaction-level analysis by both shopping category and payment method, which are important for understanding customer spending behavior and Share of Wallet.
 
-### 3. Data Type Validation
+#### 3. Data Type Validation
 
 The data types of the customer and transaction datasets were examined before analysis. Credit card opening and closing dates were explicitly converted to datetime format to enable calculations involving card tenure, card activity, customer recency, and active-card periods.
 
@@ -78,6 +83,8 @@ The following customer-level variables were created during data preprocessing an
 | `Has_Credit_Card` | Indicates whether the customer has a recorded ABC co-branded credit card opening date |
 
 Since the transaction dataset covers the period up to 31 July 2026, card tenure was calculated only within the analysis period. Customers whose card opening date occurred after 31 July 2026 were assigned 0 CX_Days, while card closure dates beyond the analysis period were capped at 31 July 2026.
+
+---
 
 # Key Findings from the Created Variables
 The derived variables were then used to understand the overall customer base and cardholder population.
@@ -111,6 +118,8 @@ The image below showcases the category-wise sales generated by XYZ Inc., highlig
 During the exploratory analysis, I identified a group of customers who hold cards but have not made any purchases from XYZ Inc. This segment represents a potential opportunity for customer acquisition and increased card usage. Interestingly, some of these customers also hold Prime Membership, indicating an opportunity to understand the reasons behind their lack of purchases and develop targeted strategies to encourage engagement and transactions with XYZ Inc.
 
 <img width="1521" height="408" alt="image" src="https://github.com/user-attachments/assets/a84efd60-1446-4887-ab1d-1ff756b95354" />
+
+---
 
 # Business Objective 1: Customer Segmentation
 
@@ -286,21 +295,25 @@ The implementation and detailed code for the K-Means and DBSCAN approaches are a
 
 > **Note:** K-Means and DBSCAN were explored as alternative segmentation techniques, but were excluded from the final segmentation framework because the resulting clusters were not sufficiently distinct or business-interpretable.
 
+---
+
 # Business Objective 2: Identification of Low Share of Wallet Customers
 
-## Objective
+### Objective
 
 Share of Wallet (SoW) represents the proportion of a customer's relevant spending that is made through the bank's credit card. Customers with a low SoW represent a potential opportunity because they are using the bank's card for only a relatively small portion of their spending.
 
 The objective of this model is therefore to determine whether a customer is likely to belong to the Low SoW group based on their existing demographic, customer, credit-card, transaction, and RFM characteristics.
 
 The target variable used for the model is:
-**Low_SoW_Flag = 1** → Customer has Low SoW
-**Low_SoW_Flag = 0** → Customer does not have Low SoW
+- **Low_SoW_Flag = 1** → Customer has Low SoW means they have **SoW < 30%**
+- **Low_SoW_Flag = 0** → Customer does not have Low SoW mean they have **SoW >= 30%**
+
+The percent of SoW can be changed according to the business requirement 
 
 The analysis was conducted only on active customers, as inactive customers are not relevant to the objective of identifying opportunities to increase current credit-card usage.
 
-## Modeling Approach
+### Modeling Approach
 
 A Logistic Regression model was used because the dependent variable is binary. The model estimates the probability that a customer belongs to the Low SoW category.
 
@@ -323,7 +336,7 @@ The model uses the following customer characteristics:
 The variables SoW, Sales_ABC_Card, and other variables directly derived from the target were not included as predictors. This prevents target leakage, where information directly used to determine the target is provided to the model.
 
 
-## Data Preparation
+### Data Preparation
 
 The dataset was divided into three independent subsets:
 | Dataset    | Proportion | Purpose                                                  |
@@ -338,7 +351,7 @@ The numerical variables were standardized using StandardScaler. Importantly, the
 
 The binary dummy variables for Gender and Membership Type were retained in their original 0/1 form and were not standardized.
 
-## Model Evaluation
+### Model Evaluation
 
 Because the primary business requirement is to identify customers with Low SoW, accuracy alone is not sufficient for evaluating the model.
 The most important metric is therefore Recall for the Low SoW class.
@@ -355,7 +368,7 @@ Accuracy — Measures the overall proportion of correctly classified customers.
 ROC-AUC — Measures the model's ability to distinguish between Low SoW and Non-Low SoW customers across different classification thresholds.
 
 
-## Validation Results
+### Validation Results
 
 The Logistic Regression model produced the following validation results:
 
@@ -383,7 +396,7 @@ However, **655** Low SoW customers were not identified by the model, indicating 
 
 The Low SoW precision of **70%** indicates that approximately **7 out of every 10** customers classified by the model as Low SoW were actually Low SoW customers.
 
-## Test Results
+### Test Results
 
 The final model was evaluated on the previously untouched test dataset.
 | Metric              |     Result |
@@ -411,7 +424,7 @@ The model successfully identifies approximately **56%** of customers who actuall
 
 At the same time, approximately **44%** of actual Low SoW customers are not identified by the model at the default classification threshold.
 
-## Interpretation of the Results
+### Interpretation of the Results
 
 The model achieved a test accuracy of **77.77%**, indicating that approximately **78%** of all customers were classified correctly.
 
@@ -423,7 +436,7 @@ The model's **71%** precision is also important. It indicates that the majority 
 
 The **80.34%** ROC-AUC further indicates that the model has a reasonably good ability to distinguish between Low SoW and Non-Low SoW customers.
 
-## Business Interpretation
+### Business Interpretation
 
 From a business perspective, the model can be used as a customer identification and targeting tool.
 
@@ -440,7 +453,7 @@ For example, the bank could investigate whether these customers are suitable for
 
 The model therefore helps move from a broad customer base toward a more focused group of customers who may represent potential SoW growth opportunities.
 
-## Model Limitation and Next Step
+### Model Limitation and Next Step
 
 The current model uses the default classification threshold of 0.50 to classify customers as Low SoW or Non-Low SoW.
 
@@ -455,7 +468,7 @@ Therefore, the final classification threshold should be selected based on the bu
 
 This threshold analysis can help determine the most appropriate balance between customer coverage and targeting accuracy.
 
-## Final Conclusion
+### Final Conclusion
 
 The Logistic Regression model provides a reasonable first-stage predictive approach for identifying Low SoW customers.
 
@@ -471,7 +484,6 @@ Since the primary objective is to identify customers with Low SoW, Recall for th
 
 The model is therefore suitable as a baseline customer identification model, but threshold optimization and potentially more advanced models should be explored to improve the identification of Low SoW customers.
 
----
 
 # Decision Tree Model
 
@@ -706,21 +718,20 @@ For example, if a customer's previous spending was ₹10,000, the customer could
 The target should be personalized rather than being the same for every customer.
 
 Customers who achieve their target can receive rewards such as:
-
 - Cashback
--Bonus points
+- Bonus points
 - Discount coupons
 - Exclusive merchandise
 
 This strategy encourages customers to gradually increase their spending through the co-branded credit card.
 
-## Customer Segmentation & Reward Matrix
+### Customer Segmentation & Reward Matrix
 
 | **Segment**               | **Primary Objective**           | 🎟️ **Coupon** | 🎁 **Scratch & Win** | 💳 **Points** | 🎉 **Festive Offers** | 📱 **Personalized SMS / Email** | ⭐ **Early Access / Prime** | 🏆 **Champion Recognition** | 🐂 **Big Bull Reward** |
 | ------------------------- | ------------------------------- | :------------: | :------------------: | :-----------: | :-------------------: | :-----------------------------: | :------------------------: | :-------------------------: | :--------------------: |
-| **Champions**             | Retain & recognize              |                |                      |       ✓       |                       |                                 |              ✓             |              ✓              |            ✓           |
+| **Champions**             | Retain & recognize              |                |                      |       ✓       |                     ✓ |                                 |              ✓             |              ✓              |            ✓           |
 | **Loyal High-Value**      | Protect high-value relationship |        ✓       |                      |       ✓       |           ✓           |                                 |              ✓             |              ✓              |            ✓           |
-| **Big Spenders**          | Increase SoW                    |        ✓       |                      |       ✓       |           ✓           |                                 |                            |                             |            ✓           |
+| **Big Spenders**          | Increase SoW                    |        ✓       |                      |       ✓       |           ✓           |                                 |                ✓           |                             |            ✓           |
 | **Frequent Buyers**       | Increase card usage & SoW       |        ✓       |           ✓          |       ✓       |           ✓           |                                 |                            |                             |                        |
 | **Promising Customers**   | Convert into loyal customers    |        ✓       |           ✓          |       ✓       |           ✓           |                ✓                |                            |                             |                        |
 | **Occasional Buyers**     | Increase purchase frequency     |        ✓       |           ✓          |       ✓       |           ✓           |                ✓                |                            |                             |                        |
@@ -732,3 +743,86 @@ This strategy encourages customers to gradually increase their spending through 
 | **Needs Attention**       | Re-engage before churn          |        ✓       |           ✓          |       ✓       |                       |                ✓                |                            |                             |                        |
 
 
+### SoW Based Customer Segmentation
+
+
+<img width="1456" height="670" alt="image" src="https://github.com/user-attachments/assets/fe84d9f5-50f0-40f0-bc0f-1b6c665dce08" />
+
+Beyond activity status, we further segment customers using Share of Wallet (SoW) — the proportion of a customer's total spend at XYZ Inc. that goes through the co-branded card. Customers with SoW below 30% are classified as Low SoW, meaning they are shopping at XYZ Inc. but predominantly using other payment methods instead of the co-branded card.
+
+As shown in the segmentation chart, nearly one-third of customers in every category fall into the Low SoW bucket. This is a significant and consistent pattern across segments, indicating a large pool of customers who are already engaging with XYZ Inc. but not with our card — representing a high-value opportunity, since acquiring their spend requires a shift in payment behavior rather than acquiring a new customer altogether.
+
+A high concentration of Low SoW customers likely points to low awareness — many of these customers may simply not know about the benefits tied to the co-branded card and Prime membership. Rather than being disengaged, they may just be uninformed. This makes awareness-driven campaigns a high-leverage lever for improving SoW.
+
+To convert Low SoW customers into higher-value, card-first spenders, we propose a targeted awareness campaign highlighting category-wise cashback benefits:
+
+| Category               | Cashback Benefit |
+|------------------------|------------------|
+| Grocery                | 5% off           |
+| Electronics            | 3% off           |
+| All Other Categories   | 1% off           |
+
+**Campaign channels:**
+* Pamphlets/flyers distributed at XYZ Inc. stores and touchpoints, clearly listing the cashback benefits by category.
+* Outbound calling targeted at inactive Prime customers, personally walking them through the reactivation offer (as outlined in the Inactive Customer Strategy above) alongside these cashback benefits.
+
+**Expected impact:**
+- Increased awareness of card benefits among existing Low SoW customers, encouraging them to shift more of their spend to the co-branded card.
+- Higher card usage across grocery, electronics, and general categories.
+- New customer acquisition, as word-of-mouth and visible in-store promotion attract shoppers who are not yet part of the program.
+
+
+## Re-Engagement Strategy for Inactive Customers
+
+The objective is to re-engage inactive customers, particularly former Prime customers who previously used the co-branded credit card but are no longer active.
+
+#### 1. Former Prime Customers
+
+Offer **One month of Free Prime membership** to inactive Prime customers to encourage them to return and resume their purchases.
+
+#### 2. Inactive Non-Prime Customers
+
+Provide **5% cashback on orders below ₹1,000** to create an immediate purchase incentive and regain customer attention.
+
+#### 3. Prime Conversion Incentive
+
+Communicate the potential benefits of Prime membership through a simple value proposition. For example, show customers that **spending around ₹100 on groceries each month could provide savings and rewards of up to ₹900**, encouraging them to consider becoming a Prime member.
+
+### Expected Outcome
+
+The strategy is designed to:
+* Re-engage inactive customers.
+* Encourage former Prime customers to return.
+* Increase purchase frequency among inactive Non-Prime customers.
+* Drive conversions from Non-Prime to Prime membership.
+* Re-establish long-term customer engagement.
+
+
+## Need-Attention Segment (RFM Analysis)
+
+As part of our customer segmentation using RFM analysis (Recency, Frequency, Monetary), we identify a "Need-Attention" segment — customers who show early warning signs of disengagement but still hold meaningful value, making them strong candidates for proactive retention efforts
+
+| Condition                  | Customer Count | Interpretation |
+|----------------------------|---------------:|----------------|
+| R-Score > 7                | 77             | Customers who haven't transacted in a long time — at risk of churning |
+| R-Score > 7 and F-Score > 6 | 4             | Previously frequent buyers who have now gone quiet — high-priority churn risk |
+| M-Score > 5                | 348            | High-spending customers — valuable regardless of recent activity |
+| M-Score > 5 and R-Score > 7 | 56           | High-value customers who have recently stopped transacting — urgent win-back priority |
+| F-Score > 6                | 191            | Frequent buyers — loyal, habitual customers |
+
+**Why This Segment Matters**
+
+The overlap groups are the most critical here. Customers with high Monetary value but high Recency (M-Score > 5 and R-Score > 7) represent 56 customers who used to spend well but have gone inactive — these are high-value customers slipping away, and losing them would have a real revenue impact. Similarly, the 4 customers with both high Recency and high Frequency scores were once habitual buyers who have now stopped, signaling a sharp behavior change worth investigating.
+
+**Recommended Action**
+- Prioritize outreach to the 56 high-spend, high-recency customers first, since they carry the highest revenue risk.
+- Personalized win-back offers (similar to the cashback/Prime membership strategy outlined earlier) can be used to re-engage this segment before they churn completely.
+- Monitor the F-Score > 6 group (191 customers) as a healthy, loyal base — the goal here is retention, not reactivation.
+
+---
+
+# Conclusion
+
+This project set out to understand why Share of Wallet on the co-branded credit card was declining, and it addressed the problem in three connected stages. First, RFM-based segmentation broke the 45,000-customer base into clear, actionable groups — from Champions and Loyal High-Value customers to At-Risk, Hibernating, and Needs-Attention segments — giving the business a shared language to talk about who its customers are and what stage of the relationship they're in. Second, predictive modeling was used to flag customers likely to have Low SoW, with Logistic Regression emerging as the stronger of the two models tested (56% recall, 71% precision on the test set), giving the business a practical way to shortlist customers worth prioritizing rather than treating everyone the same. Third, the segmentation and model output were translated into a concrete set of 11 targeted offers — coupons, cashback, points, festive promotions, and personalized spending targets — each mapped to the segment it serves best, so that every customer group has a clear next action rather than a generic offer.
+
+Taken together, these three pieces form a practical, end-to-end approach: identify who is drifting away or underusing the card, predict who is most at risk before it becomes visible in the numbers, and act with an offer suited to that specific customer's behavior. The consistent finding across the analysis — that roughly one-third of customers in every segment have Low SoW, and a meaningful share of inactive customers were once engaged Prime members — points to a problem that is more about awareness and habit than genuine disinterest, which is an encouraging signal, since habits are easier to shift than opinions. With continued refinement of the model's classification threshold and real-world testing of the proposed offers, this framework gives XYZ Inc. and the ABC co-branded card a repeatable way to convert passive cardholders into engaged, card-first spenders.
