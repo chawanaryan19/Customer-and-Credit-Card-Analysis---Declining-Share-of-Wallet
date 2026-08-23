@@ -753,10 +753,8 @@ customer_data2 = pd.get_dummies(
     dtype=int,drop_first=False
 )
 
-customer_data2['Low_SoW_Flag'] = (
-    (customer_data2['SoW'] > 0) &
-    (customer_data2['SoW'] < 0.30)
-)
+customer_data2['SoW'] = customer_data2['Sales_ABC_Card'] / customer_data2['Total_Transaction']
+
 
 # Creating another dataset for model
 customer_data3 = customer_data2[
@@ -849,14 +847,14 @@ plt.grid(True)
 plt.show()
 
 # Silhouette_Score
-'''
+
 for k in range(2, 11):
     km = KMeans(n_clusters=k, random_state=42, n_init=10)
     labels = km.fit_predict(X)
     score = silhouette_score(X, labels)
     print(f"Clusters: {k}, Silhouette Score: {score:.3f}")
 # Checked with Elbow - from graph it looks like k value is 4 but conformed with Silhouette Score it is giving as it is better for 2 
-'''
+
 # For k = 2
 k = 2  # change this based on elbow graph result
 kmeans = KMeans(n_clusters=k, random_state=42, n_init=10)
@@ -986,6 +984,8 @@ plt.show()
 #################################################
 ############## OBJECTIVE 2 ######################
 #################################################
+
+customer_data2['Low_SoW_Flag'] = (customer_data2['SoW'] <= customer_data2['SoW'].quantile(0.33)).astype(int)
 
 
 ##################################################
@@ -1160,7 +1160,7 @@ X = customer_data2[
         'Membership_Type_Prime',
         'Credit_Card_Limit',
         'Credit_Card_APR',
-        'Number_of_Transactions',
+        'Number_of_Transactions',   
         'CX_Days',
         'R_Score',
         'F_Score',
@@ -1287,7 +1287,11 @@ customer_data[
 ].groupby(  
     ['Cx_Active', 'Membership_Type']
 )['Customer_ID'].count()
-   
+
+    
+    
+    
+    
     
 # Customers who have purchased from Grocery or Electronics
 grocery_electronics_customers = transaction_data[
