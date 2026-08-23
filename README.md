@@ -14,6 +14,7 @@ What's there in my project:
 2) A classification model (Logistic Regression and Decision Tree) to flag customers with low Share of Wallet
 3) A targeted strategy of 11 segment-specific offers, mapped to each customer group based on their behavior
 
+> **Note:** The values mentioned below may have minor differences from the values shown in the tables. **The table output should be considered the final and accurate result.**
 ---
 
 # Dataset Description
