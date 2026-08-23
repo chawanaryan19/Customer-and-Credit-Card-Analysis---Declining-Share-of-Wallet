@@ -313,7 +313,9 @@ The percent of SoW can be changed according to the business requirement
 
 The analysis was conducted only on active customers, as inactive customers are not relevant to the objective of identifying opportunities to increase current credit-card usage.
 
-### Modeling Approach
+# Modeling Approach
+
+## Logestic Regression
 
 A Logistic Regression model was used because the dependent variable is binary. The model estimates the probability that a customer belongs to the Low SoW category.
 
@@ -374,21 +376,21 @@ The Logistic Regression model produced the following validation results:
 
 | Metric              |     Result |
 | ------------------- | ---------: |
-| Accuracy            | **77.81%** |
-| ROC-AUC             | **79.65%** |
+| Accuracy            | **77.98%** |
+| ROC-AUC             | **80.02%** |
 | Precision — Low SoW |    **70%** |
-| Recall — Low SoW    |    **57%** |
-| F1-score — Low SoW  |    **63%** |
+| Recall — Low SoW    |    **58%** |
+| F1-score — Low SoW  |    **64%** |
 
 ### Validation Confusion Matrix
 
 |                         | Predicted: Not Low SoW | Predicted: Low SoW |
 | ----------------------- | ---------------------: | -----------------: |
-| **Actual: Not Low SoW** |                  2,705 |                360 |
-| **Actual: Low SoW**     |                    654 |                856 |
+| **Actual: Not Low SoW** |                  2,689 |                376 |
+| **Actual: Low SoW**     |                    631 |                879 |
 
 
-The model correctly identified **856** out of **1,510** actual Low SoW customers, resulting in a recall of approximately **57%**.
+The model correctly identified **879** out of **1,510** actual Low SoW customers, resulting in a recall of approximately **58%**.
 
 This means that the model was able to identify more than half of the customers who actually had Low SoW.
 
@@ -401,17 +403,17 @@ The Low SoW precision of **70%** indicates that approximately **7 out of every 1
 The final model was evaluated on the previously untouched test dataset.
 | Metric              |     Result |
 | ------------------- | ---------: |
-| Accuracy            | **77.77%** |
-| ROC-AUC             | **80.34%** |
-| Precision — Low SoW |    **71%** |
+| Accuracy            | **78.20%** |
+| ROC-AUC             | **79.34%** |
+| Precision — Low SoW |    **72%** |
 | Recall — Low SoW    |    **56%** |
-| F1-score — Low SoW  |    **62%** |
+| F1-score — Low SoW  |    **63%** |
 
 ### Test Confusion Matrix
 |                         | Predicted: Not Low SoW | Predicted: Low SoW |
 | ----------------------- | ---------------------: | -----------------: |
-| **Actual: Not Low SoW** |                  2,722 |                344 |
-| **Actual: Low SoW**     |                    671 |                838 |
+| **Actual: Not Low SoW** |                  2,732 |                334 |
+| **Actual: Low SoW**     |                    663 |                846 |
 
 
 The model correctly identified **838** out of **1,509** actual Low SoW customers.
@@ -485,7 +487,7 @@ Since the primary objective is to identify customers with Low SoW, Recall for th
 The model is therefore suitable as a baseline customer identification model, but threshold optimization and potentially more advanced models should be explored to improve the identification of Low SoW customers.
 
 
-# Decision Tree Model
+## Decision Tree Model
 
 ### Model Selection
 
