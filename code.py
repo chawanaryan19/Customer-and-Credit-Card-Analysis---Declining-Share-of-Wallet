@@ -23,10 +23,10 @@ from sklearn.tree import DecisionTreeClassifier
 # Importing Data
 ########################################
 # In transaction data there is category and payment type 
-transaction_data = pd.read_csv("C:\\Users\\Aryan Chawan\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Transaction Data.csv")
-customer_data = pd.read_csv("C:\\Users\\Aryan Chawan\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Customer Data.csv")
-category_data = pd.read_csv("C:\\Users\\Aryan Chawan\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Category Code.csv")
-payment_data = pd.read_csv("C:\\Users\\Aryan Chawan\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Payment Code.csv")
+transaction_data = pd.read_csv("C:\\Users\\chawa\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Transaction Data.csv")
+customer_data = pd.read_csv("C:\\Users\\chawa\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Customer Data.csv")
+category_data = pd.read_csv("C:\\Users\\chawa\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Category Code.csv")
+payment_data = pd.read_csv("C:\\Users\\chawa\\Desktop\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Synchrony Analytics Hackathon Case Study - NMIMS Mumbai\\Payment Code.csv")
 ########################################
 # Data Preprocessing
 ########################################
@@ -1305,3 +1305,5 @@ inactive_card_customers = customer_data2[
 ]
 
 inactive_card_customers['Customer_ID'].count()
+
+# This is the end of project.
